@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Fest Flow - Event Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-hover: #7C3AED;
+            --secondary: #E9D5FF;
+            --accent: #C4B5FD;
+            --background: #F8FAFC;
+            --foreground: #1E293B;
+            --muted: #94A3B8;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --radius: 0.5rem;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+            .about-hero h1 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+            }
+
+            .about-hero p {
+                font-size: 1.25rem;
+                max-width: 700px;
+                margin: 0 auto;
+                opacity: 0.9;
+            }
+
+        /* Content Section */
+        .about-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .about-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+            .section-title:after {
+                content: '';
+                position: absolute;
+                bottom: -8px;
+                left: 0;
+                width: 50px;
+                height: 3px;
+                background-color: var(--primary);
+            }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+            .feature-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(139, 92, 246, 0.1);
+            }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--foreground);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-card {
+            text-align: center;
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--accent);
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--foreground);
+        }
+
+        .team-role {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .contact-text h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--foreground);
+        }
+
+        .contact-text p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            .about-hero
+
+        {
+            padding: 3rem 0;
+        }
+
+        .about-hero h1 {
+            font-size: 2rem;
+        }
+
+        .about-hero p {
+            font-size: 1.1rem;
+        }
+
+        .about-card {
+            padding: 1.5rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar would go here (same as your other pages) -->
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Fest Flow</h1>
+            <p>Revolutionizing event management with seamless organization and unforgettable experiences</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="about-section">
+        <!-- About Project -->
+        <div class="about-card">
+            <h2 class="section-title">Our Story</h2>
+            <p>Fest Flow was born out of a passion for creating seamless event experiences. Founded in 2023, our platform was designed to bridge the gap between event organizers and attendees, providing a comprehensive solution that simplifies the entire event lifecycle.</p>
+            <p>What started as a small project to help local event organizers has grown into a robust platform serving thousands of users worldwide. Our mission is to empower creators and delight attendees through innovative technology and thoughtful design.</p>
+        </div>
+
+        <!-- Features -->
+        <div class="about-card">
+            <h2 class="section-title">Why Choose Fest Flow</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="feature-title">Easy Event Management</h3>
+                    <p>Create, manage, and promote your events with our intuitive dashboard and powerful tools.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Seamless Registration</h3>
+                    <p>Attendees can register with just a few clicks, with real-time availability updates.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Powerful Analytics</h3>
+                    <p>Gain insights into attendance, engagement, and revenue with our comprehensive reports.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div class="about-card">
+            <h2 class="section-title">Meet The Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">NB</div>
+                    <h3 class="team-name">Nitish Banga</h3>
+                    <p class="team-role">Founder & CEO</p>
+                    <p>With 10+ years in event management, Nitish envisioned a better way to connect organizers and attendees.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">BHKS</div>
+                    <h3 class="team-name">Bhupinder Kumar Sehjal</h3>
+                    <p class="team-role">CTO</p>
+                    <p>Technology expert passionate about building scalable solutions for the events industry.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">RS</div>
+                    <h3 class="team-name">Rahul Saini</h3>
+                    <p class="team-role">Head of Design</p>
+                    <p>Creates beautiful, intuitive interfaces that make event management a pleasure.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="about-card">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>Have questions or want to learn more about Fest Flow? We'd love to hear from you!</p>
+
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Email Us</h4>
+                        <p>banganitish@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Call Us</h4>
+                        <p>+91 98725-74505</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Visit Us</h4>
+                        <p>Madhavam's Software Development, Hoshiarpur</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Hours</h4>
+                        <p>Monday-Friday: 9am-6pm PST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Confirmation - Fest Flow</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Required scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-hover: #7C3AED;
+            --secondary: #E9D5FF;
+            --accent: #C4B5FD;
+            --background: #F8FAFC;
+            --foreground: #1E293B;
+            --muted: #94A3B8;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --radius: 0.5rem;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--foreground);
+            padding-top: 70px;
+        }
+
+        /* Navbar Styles */
+        .navbar-custom {
+            background-color: white;
+            box-shadow: 0 2px 10px var(--shadow);
+            padding: 0.75rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .nav-link-custom {
+            color: var(--muted) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: var(--transition);
+            border-radius: var(--radius);
+        }
+
+            .nav-link-custom:hover, .nav-link-custom.active {
+                color: var(--primary) !important;
+                background-color: var(--secondary);
+            }
+
+        .btn-outline {
+            color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 500;
+        }
+
+            .btn-outline:hover {
+                background-color: var(--primary);
+                color: white;
+            }
+
+        .btn-primary-custom {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+        }
+
+            .btn-primary-custom:hover {
+                background-color: var(--primary-hover);
+                color: white;
+            }
+
+        .navbar-toggler {
+            border: none;
+            color: var(--primary);
+        }
+
+        .profile-avatar-sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        /* Confirmation Card */
+        .confirmation-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .confirmation-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .confirmation-title {
+            color: var(--foreground);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-text {
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Event Details */
+        .event-details {
+            background-color: var(--background);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 1rem;
+        }
+
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .event-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--foreground);
+        }
+
+            .event-meta-item i {
+                color: var(--primary);
+            }
+
+        .event-description {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Ticket Info */
+        .ticket-info {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px dashed var(--primary);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .ticket-id {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .ticket-status {
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+            .btn-primary-custom:hover {
+                background-color: var(--primary-hover);
+                transform: translateY(-2px);
+            }
+
+        .btn-outline-custom {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+            .btn-outline-custom:hover {
+                background-color: var(--secondary);
+            }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            .confirmation-card
+
+        {
+            padding: 1.5rem;
+        }
+
+        .event-meta {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="Index.html">
+                <span class="logo-icon">F</span>
+                <span class="logo-text ms-2">Fest Flow</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="@Url.Action("Index", "Home")">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="@Url.Action("AttendeePage", "Home")">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="@Url.Action("BrowseEvent", "Home")">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="">My Tickets</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3" id="userSection">
+                    <div class="dropdown">
+                        <a class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-avatar-sm">
+
+                                @{
+                                    var userEmail = Context.Session.GetString("UserEmail");
+                                    var userName = Context.Session.GetString("UserName");
+                                    var userType = Context.Session.GetString("UserType");
+
+                                }
+
+                                @if (!string.IsNullOrEmpty(userEmail))
+                                {
+                                    @userName.Substring(0, 1).ToUpper()
+                                }
+                                else
+                                {
+                                    <text>U</text>
+                                }
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Logout", "home")"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+
+                    @*  <div class="dropdown">
+                        <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-info d-flex align-items-center">
+                                <div class="user-avatar me-2">
+                                    <i class="fas fa-user-circle fa-lg"></i>
+                                </div>
+                                <span id="userName">@Model.User.UserName</span>
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Logout", "home")"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div> *@
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="confirmation-container">
+        <div class="confirmation-card">
+            <div class="confirmation-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="confirmation-title">You're Already Registered!</h1>
+            <p class="confirmation-text">
+                You've successfully registered for this event. Below are your event details and ticket information.
+            </p>
+
+            @if(Model!=null){
+            <div class="event-details">
+                <h2 class="event-title">@Model.EventTitle</h2>
+
+                <div class="event-meta">
+                    <div class="event-meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>@Model.StartDateTime</span>
+                    </div>
+                    <div class="event-meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>@Model.Duration</span>
+                    </div>
+                    <div class="event-meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>@Model.Location</span>
+                    </div>
+                </div>
+
+                <p class="event-description">@Model.Description</p>
+
+                
+               @*  <div class="ticket-info">
+                    <div class="ticket-header">
+                        <span class="ticket-id">Ticket #: FF-AC2023-@User.Identity.Name.Substring(0, 3).ToUpper()-@DateTime.Now.ToString("MMdd")</span>
+                        <span class="ticket-status">Registered</span>
+                    </div>
+                    <div class="event-meta">
+                        <div class="event-meta-item">
+                            <i class="fas fa-user"></i>
+                            <span>@User.Identity.Name</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>@User.Identity.Email</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>General Admission</span>
+                        </div>
+                    </div>
+                </div>*@
+            </div> 
+            }
+
+            <div class="action-buttons">
+                <button class="btn btn-primary-custom">
+                    <i class="fas fa-ticket-alt me-2"></i>View Ticket
+                </button>
+                <button class="btn btn-outline-custom">
+                    <i class="fas fa-calendar me-2"></i>Add to Calendar
+                </button>
+                <button class="btn btn-outline-custom">
+                    <i class="fas fa-share-alt me-2"></i>Share Event
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

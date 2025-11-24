@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - Fest Flow</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-hover: #7C3AED;
+            --secondary: #E9D5FF;
+            --accent: #C4B5FD;
+            --background: #F8FAFC;
+            --foreground: #1E293B;
+            --muted: #94A3B8;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --radius: 0.5rem;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        /* Navbar Styles */
+        .navbar-custom {
+            background-color: var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: white;
+            color: var(--primary);
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .nav-link-custom {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: var(--transition);
+            border-radius: var(--radius);
+        }
+
+            .nav-link-custom:hover, .nav-link-custom.active {
+                color: white !important;
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+        .btn-outline-custom {
+            color: white;
+            border-color: white;
+            font-weight: 500;
+        }
+
+            .btn-outline-custom:hover {
+                background-color: white;
+                color: var(--primary);
+            }
+
+        .navbar-toggler {
+            border: none;
+            color: white;
+        }
+
+        /* Main Content */
+        .app {
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .form-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .form-title {
+            color: var(--foreground);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .form-subtitle {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .event-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.75rem;
+        }
+
+        .form-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .form-input, .form-textarea {
+            padding: 0.875rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+            width: 100%;
+        }
+
+            .form-input:focus, .form-textarea:focus {
+                outline: none;
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px var(--secondary);
+            }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+            .submit-button:hover {
+                background-color: var(--primary-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+            }
+
+            .submit-button:active {
+                transform: translateY(0);
+            }
+
+            .submit-button svg {
+                transition: var(--transition);
+            }
+
+            .submit-button:hover svg {
+                transform: translateX(4px);
+            }
+
+        .form-container {
+            padding: 1.75rem 1.5rem;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="Index.html">
+                    <span class="logo-icon">F</span>
+                    <span class="logo-text ms-2">Fest Flow</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom active" href="@Url.Action("Index", "Home")">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="@Url.Action("BrowseEvent", "Home")">Events</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="@Url.Action("Host", "Home")">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="">About</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center" id="userSection">
+                        @{
+                            var userName = Context.Session.GetString("UserName");
+                        }
+                        @if (!string.IsNullOrEmpty(userName))
+                        {
+                            <span class="text-white me-3" id="userNameDisplay">Welcome, @userName</span>
+                        }
+                        <a href="@Url.Action("Logout", "Home")" class="btn btn-outline-custom btn-sm">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1 class="form-title">Create Your Event</h1>
+                    <p class="form-subtitle">Fill in the details below to create and schedule your perfect event</p>
+                </div>
+
+                <form id="book" class="event-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="EventTitle" class="form-label">Event Title</label>
+                        <input id="EventTitle" name="EventTitle" type="text" class="form-input" placeholder="e.g. Annual Tech Conference" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Description" class="form-label">Description</label>
+                        <textarea id="Description" name="Description" class="form-textarea" placeholder="Describe your event in detail..." rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Location" class="form-label">Location</label>
+                        <input id="Location" name="Location" type="text" class="form-input" placeholder="e.g. SBBSU Block 5" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="MaxAttendees" class="form-label">MaxAttendees</label>
+                        <input id="MaxAttendees" name="MaxAttendees" type="number" class="form-input" placeholder="e.g. 100" />
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="StartDateTime" class="form-label">Start Date & Time</label>
+                            <input id="StartDateTime" name="StartDateTime" type="datetime-local" class="form-input" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="EndDateTime" class="form-label">End Date & Time</label>
+                            <input id="EndDateTime" name="EndDateTime" type="datetime-local" class="form-input" required />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="EventType" class="form-label">Event Type</label>
+                            <select id="EventType" name="EventType" type="text" class="form-input" required>
+                                <option value="Conference">Conference</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Webinar">Webinar</option>
+                                <option value="Meetup">Meetup</option>
+								<option value="Social">Social</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="EventImages" class="form-label">Images</label>
+                            <input id="EventImages" name="ImageUrl" type="file" class="form-input" multiple accept="image/*" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <span>Create Event</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $('#book').submit(function (e) {
+            e.preventDefault();
+
+            var formData = new FormData(this); // Collect form data
+
+                // ✅ Get Image Files Properly
+                var files = $("#EventImages")[0].files;
+                for (var i = 0; i < files.length; i++) { // Fix loop (i < files.length)
+                    formData.append("images", files[i]); // Append each file
+                }
+
+
+            var event = {
+                EventTitle: $('#EventTitle').val(),
+                Description: $('#Description').val(),
+                Description: $('#Description').val(),
+                StartDateTime: $('#StartDateTime').val(),
+                EndDateTime: $('#EndDateTime').val()
+            }
+
+            console.log(event.Duration);
+            $.ajax({
+                url: "/home/bookEvent",
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    console.log(response.success);
+                    alert("Event created successfully!");
+                },
+                error: function () {
+                    alert("Error saving event.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

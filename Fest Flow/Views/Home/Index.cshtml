@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FestFlow</title>
+    <link href="/css/site.css" rel="stylesheet" />
+    <link href="/css/Style.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
+
+    <style>
+        .notification-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1060; /* Above navbar (which is usually 1050) */
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-out;
+        }
+
+            .notification-bar.show {
+                transform: translateY(0);
+            }
+
+        .notification-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .notification-message {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .notification-icon {
+            font-size: 1.1rem;
+        }
+
+        .notification-close {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.25rem;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+            .notification-close:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+            }
+
+        /* Different notification types */
+        .notification-bar.success {
+            background-color: #10B981; /* Green */
+        }
+
+        .notification-bar.warning {
+            background-color: #F59E0B; /* Amber */
+        }
+
+        .notification-bar.error {
+            background-color: #EF4444; /* Red */
+        }
+
+        /* Animation for auto-dismiss */
+        @@keyframes slideOut {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-100%);
+            }
+        }
+
+        .notification-bar.hide {
+            animation: slideOut 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Navigation -->
+        <!-- Bootstrap 5 Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom fixed-top py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="Index.html">
+                    <span class="logo-icon">F</span>
+                    <span class="logo-text fs-5 fw-bold ms-2">Fest Flow</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom active" href="@Url.Action("Index", "Home")">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="@Url.Action("BrowseEvent", "Home")">Events</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="@Url.Action("dashboard", "Home")">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="@Url.Action("About", "Home")">About</a>
+                        </li>
+                    </ul>
+                    @{
+                        var userName = Context.Session.GetString("UserName");
+                    }
+                     @if (!string.IsNullOrEmpty(userName))
+                     {
+                    <div class="d-flex gap-2 align-items-center" id="userSection">
+                            <span class="text-black me-2" id="userNameDisplay">Welcome,@userName </span>
+                        
+                        <a href="@Url.Action("Logout", "Home")" class="btn btn-outline">Logout</a>
+                    </div>
+                    }
+                    else
+                    {
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-custom" data-bs-toggle="modal" data-bs-target="#signInModal">Sign In</a>
+                        <a class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#signUpModal">Sign Up</a>
+                    </div>
+					}
+                </div>
+            </div>
+        </nav>
+
+
+        <!-- Sign In Modal -->
+        <div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="signInModalLabel">Sign In</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form asp-action="Signin" asp-controller="Home" method="post">
+                            <div class="mb-3">
+                                <label for="signInEmail" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="EmailId" name="EmailId">
+                            </div>
+                            <div class="mb-3">
+                                <label for="Password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="Password" name="Password">
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">Sign In</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Modal -->
+        <div class="modal fade" id="signUpModal" tabindex="-1" aria-labelledby="signUpModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="signUpModalLabel">Sign Up</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form asp-action="Signup" asp-controller="Home" method="post">
+                            <div class="mb-3">
+                                <label for="UserName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="UserName" name="UserName">
+                            </div>
+                            <div class="mb-3">
+                                <label for="EmailId" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="EmailId" name="EmailId">
+                            </div>
+                            <div class="mb-3">
+                                <label for="PhoneNo" class="form-label">PhoneNo</label>
+                                <input type="number" class="form-control" id="PhoneNo" name="PhoneNo" placeholder="95********">
+                            </div>
+                            <div class="mb-3">
+                                <label for="Password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="Password" name="Password">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="UserType" class="form-label">UserType</label>
+                                <select name="UserType" class="form-control" id="UserType">
+                                    <option selected disabled>User Type</option>
+                                    <option disabled>Admin</option>
+                                    <option>Host</option>
+                                    <option>Attendee</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom w-100">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text text-align-center">
+                        <span class="badge">Seamless Event Management</span>
+                        <h1 class="text-center ">Create, Manage &</h1>
+                        <h1 class="text-center ">Book Events</h1>
+                        <h1 class="text-center">Effortlessly</h1>
+                        <p>
+                            FestFlow simplifies the entire event lifecycle - from creation to booking.
+                            Our platform helps administrators organize perfect events while making it easy
+                            for attendees to discover and book their next experience.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="/home/BrowseEvent" class="btn btn-primary">Browse Events <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="image-wrapper">
+                            @for (var i = 0; i < Model.Count; i++)
+                            {
+                                <img src="@Model[i].FullPath" alt="Image @(i + 1)">
+                            }
+                            <div class="stat-card stat-card-left">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar-days"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-title">Next Event</p>
+                                    <p class="stat-value">Tomorrow, 3:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="stat-card stat-card-right">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <p class="stat-title">Attendees</p>
+                                    <p class="stat-value">156 Registered</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--notification bar -->
+        @if (ViewBag.Message != null)
+        {
+            <!-- Notification Bar -->
+            <div class="notification-bar">
+                <div class="notification-container">
+                    <div class="notification-message">
+                        <i class="fas fa-bell notification-icon"></i>
+                        <span>@ViewBag.Message</span>
+                    </div>
+                    <button class="notification-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        }
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-wrapper">
+                    <h2>Find Your Next Event</h2>
+                    <form asp-action="SearchedEvent" asp-controller="home" method="post">
+                    <div class="search-content">
+                        
+                            <div class="search-input">
+                                <i class="fas fa-search"></i>
+                                <input type="text" name="EventTitle" placeholder="Search Events By Name...">
+                            </div>
+                            <div class="search-filters">
+                                <button class="btn btn-primary" type="submit">Search</button>
+                            </div>
+                        
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Platform Features</span>
+                    <h2>What Makes FestFlow Special</h2>
+                    <p>
+                        Our comprehensive event management platform is designed to make event creation,
+                        management, and booking as seamless as possible.
+                    </p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon blue">
+                            <i class="fas fa-calendar-days"></i>
+                        </div>
+                        <h3>Easy Event Creation</h3>
+                        <p>Intuitive tools to create and customize events with all necessary details and visual elements.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon purple">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Attendee Management</h3>
+                        <p>Comprehensive tools to track, communicate with, and manage your event attendees.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon pink">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Real-time Updates</h3>
+                        <p>Instant notifications and updates for both organizers and attendees about event changes.</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="events.html" class="link">Explore All Features</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Host Your Next Event?</h2>
+                <p>
+                    Join thousands of event organizers who trust FestFlow for their event management needs.
+                    Get started today and experience the difference.
+                </p>
+                <a href="dashboard.html" class="btn btn-light">Get Started</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <span class="logo-icon">F</span>
+                            <span class="logo-text">FestFlow</span>
+                        </div>
+                        <p>Making event management simple and effective.</p>
+                    </div>
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4>Product</h4>
+                            <ul>
+                                <li><a href="#">Features</a></li>
+                                <li><a href="#">Pricing</a></li>
+                                <li><a href="#">Testimonials</a></li>
+                                <li><a href="#">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Company</h4>
+                            <ul>
+                                <li><a href="#">About</a></li>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Careers</a></li>
+                                <li><a href="#">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Legal</h4>
+                            <ul>
+                                <li><a href="#">Privacy</a></li>
+                                <li><a href="#">Terms</a></li>
+                                <li><a href="#">Security</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 FestFlow. All rights reserved.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+
+</body>
+</html>

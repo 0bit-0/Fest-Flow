@@ -1,0 +1,212 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - FestFlow</title>
+    <link href="/css/Style.css" rel="stylesheet" />
+    <link href="/css/event.css" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Navigation -->
+        <!-- Bootstrap 5 Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-custom fixed-top py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="Index.html">
+                    <span class="logo-icon">F</span>
+                    <span class="logo-text fs-5 fw-bold ms-2">Fest Flow</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom active" href="Index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="@Url.Action("events", "Home")">Events</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="@Url.Action("dashboard", "Home")">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="">About</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex gap-2">
+                        <a href="Signin.html" class="btn btn-outline-custom">Sign In</a>
+                        <a href="Signup.html" class="btn btn-primary-custom">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Events Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Events</h1>
+                <p>Discover and book your next event</p>
+            </div>
+        </section>
+
+        <!-- Events Main Content -->
+        <section class="events-content">
+            <div class="container">
+                <div class="events-search">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="eventSearch" placeholder="Search events...">
+                    </div>
+                    <button class="btn btn-outline filter-btn">
+                        <i class="fas fa-filter"></i>
+                        <span>Filters</span>
+                    </button>
+                </div>
+
+                <div class="events-layout">
+                    <!-- Sidebar -->
+                    <aside class="events-sidebar">
+                        <div class="sidebar-card">
+                            <h3>Categories</h3>
+                            <div class="categories-list">
+                                <span class="category-tag active">All</span>
+                                <span class="category-tag">Technology</span>
+                                <span class="category-tag">Design</span>
+                                <span class="category-tag">Marketing</span>
+                                <span class="category-tag">Networking</span>
+                                <span class="category-tag">Product</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Locations</h3>
+                            <div class="locations-list">
+                                <div class="location-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>San Francisco</span>
+                                </div>
+                                <div class="location-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>New York</span>
+                                </div>
+                                <div class="location-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Chicago</span>
+                                </div>
+                                <div class="location-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Austin</span>
+                                </div>
+                                <div class="location-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Seattle</span>
+                                </div>
+                                <div class="location-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Boston</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card calendar-card">
+                            <h3>Calendar</h3>
+                            <div class="calendar" id="events-calendar"></div>
+                        </div>
+                    </aside>
+
+                    <!-- Events List -->
+                    <div class="events-list">
+                        <div class="events-tabs">
+                            <div class="tab active">All Events</div>
+                            <div class="tab">Upcoming</div>
+                            <div class="tab">Ongoing</div>
+                            <div class="tab">Past</div>
+                        </div>
+
+                        <div class="date-filter" id="dateFilter" style="display:none;">
+                            <i class="fas fa-calendar-days"></i>
+                            <span>Filtering by date: <strong id="selectedDate"></strong></span>
+                            <button class="btn btn-small" id="clearDateFilter">Clear</button>
+                        </div>
+
+                        <div class="events-grid" id="eventsGrid">
+                            <!-- Event cards will be inserted here by JavaScript -->
+                        </div>
+
+                        <div class="no-events" style="display:none;" id="noEvents">
+                            <p>No events found matching your criteria.</p>
+                            <button class="btn btn-outline" id="clearFilters">Clear Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <span class="logo-icon">E</span>
+                            <span class="logo-text">FestFlow</span>
+                        </div>
+                        <p>Making event management simple and effective.</p>
+                    </div>
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4>Product</h4>
+                            <ul>
+                                <li><a href="#">Features</a></li>
+                                <li><a href="#">Pricing</a></li>
+                                <li><a href="#">Testimonials</a></li>
+                                <li><a href="#">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Company</h4>
+                            <ul>
+                                <li><a href="#">About</a></li>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Careers</a></li>
+                                <li><a href="#">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Legal</h4>
+                            <ul>
+                                <li><a href="#">Privacy</a></li>
+                                <li><a href="#">Terms</a></li>
+                                <li><a href="#">Security</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 FestFlow. All rights reserved.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="/js/main.js"></script>
+    <script src="/js/event.js"></script>
+
+</body>
+</html>

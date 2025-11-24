@@ -1,0 +1,974 @@
+﻿@model Fest_Flow.ViewModels.AttendeePageViewModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendee Dashboard - Fest Flow</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-hover: #7C3AED;
+            --secondary: #E9D5FF;
+            --accent: #C4B5FD;
+            --background: #F8FAFC;
+            --foreground: #1E293B;
+            --muted: #94A3B8;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --radius: 0.5rem;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--foreground);
+            padding-top: 70px;
+        }
+
+        /* Navbar Styles */
+        .navbar-custom {
+            background-color: white;
+            box-shadow: 0 2px 10px var(--shadow);
+            padding: 0.75rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .nav-link-custom {
+            color: var(--muted) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: var(--transition);
+            border-radius: var(--radius);
+        }
+
+            .nav-link-custom:hover, .nav-link-custom.active {
+                color: var(--primary) !important;
+                background-color: var(--secondary);
+            }
+
+        .btn-outline {
+            color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 500;
+        }
+
+            .btn-outline:hover {
+                background-color: var(--primary);
+                color: white;
+            }
+
+        .btn-primary-custom {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+        }
+
+            .btn-primary-custom:hover {
+                background-color: var(--primary-hover);
+                color: white;
+            }
+
+        .navbar-toggler {
+            border: none;
+            color: var(--primary);
+        }
+
+        .profile-avatar-sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            color: var(--foreground);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 6px var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .profile-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+        .profile-info p {
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+            .stat-card i {
+                font-size: 1.75rem;
+                color: var(--primary);
+                margin-bottom: 1rem;
+            }
+
+            .stat-card h3 {
+                font-size: 1.75rem;
+                margin-bottom: 0.5rem;
+                color: var(--foreground);
+            }
+
+            .stat-card p {
+                color: var(--muted);
+                margin: 0;
+            }
+
+        /* Events Table */
+        .table-responsive {
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+            .table thead {
+                background-color: var(--primary);
+                color: white;
+            }
+
+            .table th {
+                font-weight: 600;
+                padding: 1rem;
+            }
+
+            .table td {
+                padding: 1rem;
+                vertical-align: middle;
+            }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: var(--secondary);
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.5em 0.75em;
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        /* Event Cards (Alternative View) */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 6px var(--shadow);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+            .event-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 15px rgba(139, 92, 246, 0.1);
+            }
+
+        .event-card-img {
+            height: 160px;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3rem;
+        }
+
+        .event-card-body {
+            padding: 1.5rem;
+        }
+
+        .event-card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--foreground);
+        }
+
+        .event-card-text {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .event-card-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .event-card-date {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .event-card-status {
+            color: var(--muted);
+        }
+
+        /* Tabs */
+        .nav-tabs {
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+            .nav-tabs .nav-link {
+                color: var(--muted);
+                font-weight: 500;
+                border: none;
+                padding: 0.75rem 1.25rem;
+            }
+
+                .nav-tabs .nav-link.active {
+                    color: var(--primary);
+                    border-bottom: 2px solid var(--primary);
+                    background: transparent;
+                }
+
+        /* Responsive adjustments */
+        @@media (max-width: 992px) {
+            .stats-grid
+
+        {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        }
+
+        @@media (max-width: 768px) {
+            .dashboard-header
+
+        {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .profile-section {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="Index.html">
+                <span class="logo-icon">F</span>
+                <span class="logo-text ms-2">Fest Flow</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="@Url.Action("Index", "Home")">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="@Url.Action("attendee", "Home")">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="@Url.Action("BrowseEvent", "Home")">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="">My Tickets</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3" id="userSection">
+                    <div class="dropdown">
+                        <a class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-avatar-sm">
+                                @if (!string.IsNullOrEmpty(Model?.User?.UserName))
+                                {
+                                    @Model.User.UserName.Substring(0, 1).ToUpper()
+                                }
+                                else
+                                {
+                                    <text>U</text>
+                                }
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editProfileModal"><i class="fas fa-user me-2"></i>Edit Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Logout", "home")"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Profile Section -->
+        <div class="dashboard-card">
+            <div class="profile-section">
+                <div class="profile-avatar">
+                    @Model.User.UserName.Substring(0, 1).ToUpper()
+                </div>
+                <div class="profile-info">
+                    <h3>@Model.User.UserName</h3>
+                    <p><i class="fas fa-envelope me-2"></i>@Model.User.EmailId</p>
+                    <p><i class="fas fa-calendar-alt me-2"></i>Member since @Model.User.CreatedAt.ToString("MMMM yyyy")</p>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>12</h3>
+                    <p>Events Attended</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>@Model.UpcomingEventsCount</h3>
+                    <p>Upcoming Events</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3>8</h3>
+                    <p>Favorite Events</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Section -->
+        <div class="dashboard-card">
+            <ul class="nav nav-tabs" id="eventsTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="upcoming-tab" data-bs-toggle="tab" data-bs-target="#upcoming" type="button" role="tab">Upcoming Events</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="past-tab" data-bs-toggle="tab" data-bs-target="#registered" type="button" role="tab">Registered Events</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="all-tab" data-bs-toggle="tab" data-bs-target="#available" type="button" role="tab">All Available Events</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="eventsTabContent">
+                <!-- Upcoming Events Tab -->
+                <div class="tab-pane fade show active" id="upcoming" role="tabpanel">
+                    <!-- Table View -->
+                    <div class="table-responsive d-none d-lg-block">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Date & Time</th>
+                                    <th>Location</th>
+                                    <th>Host</th>
+                                    <th>Capacity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.UpcomingEvents != null && Model.UpcomingEvents.Any())
+                                {
+                                    @foreach (var eventItem in Model.UpcomingEvents)
+                                    {
+                                        var isRegistered = Model.UserRegistrations?.Any(r => r.EventId == eventItem.Id) ?? false;
+                                        var registrationCount = eventItem.Registrations?.Count ?? 0;
+                                        var availableSpots = eventItem.MaxAttendees - registrationCount;
+                                        var userRegistration = Model.UserRegistrations?.FirstOrDefault(r => r.EventId == eventItem.Id);
+
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="event-icon me-3">
+                                                        <i class="fas fa-calendar-alt text-primary"></i>
+                                                    </div>
+                                                    <div>
+                                                        <strong>@eventItem.EventTitle</strong><br>
+                                                        <small class="text-muted">
+                                                            @if (!string.IsNullOrEmpty(eventItem.Description))
+                                                            {
+                                                                @(eventItem.Description.Length > 60 ? eventItem.Description.Substring(0, 60) + "..." : eventItem.Description)
+                                                            }
+                                                            else
+                                                            {
+                                                                <em>No description available</em>
+                                                            }
+                                                        </small><br>
+                                                        <span class="badge bg-secondary">@(eventItem.EventType ?? "General")</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <strong>@eventItem.StartDateTime.ToString("MMM dd, yyyy")</strong><br>
+                                                <small class="text-muted">
+                                                    @eventItem.StartDateTime.ToString("h:mm tt") - @eventItem.EndDateTime.ToString("h:mm tt")
+                                                </small><br>
+                                                <small class="text-info">Duration: @eventItem.Duration.TotalHours.ToString("F1")h</small>
+                                            </td>
+                                            <td>
+                                                <i class="fas fa-map-marker-alt text-muted me-1"></i>
+                                                @(eventItem.Location ?? "TBA")
+                                            </td>
+                                            <td>
+                                                <div class="host-info">
+                                                    <strong>@(eventItem.HostUser?.UserName ?? "Unknown Host")</strong><br>
+                                                    <small class="text-muted">@(eventItem.HostUser?.EmailId ?? "")</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="capacity-info">
+                                                    <strong>@registrationCount / @eventItem.MaxAttendees</strong><br>
+                                                    <small class="@(availableSpots > 0 ? "text-success" : "text-danger")">
+                                                        @availableSpots spots left
+                                                    </small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (isRegistered)
+                                                {
+                                                    <span class="badge bg-success">
+                                                        <i class="fas fa-check-circle me-1"></i>Registered
+                                                    </span>
+                                        
+                                                    <br>
+                                                    <small class="text-muted">@userRegistration?.RegisteredOn.ToString("MMM dd, yyyy")</small>
+                                                }
+                                                else if (availableSpots <= 0)
+                                                {
+                                                    <span class="badge bg-danger">
+                                                        <i class="fas fa-times-circle me-1"></i>Full
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning text-dark">
+                                                        <i class="fas fa-clock me-1"></i>Available
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-group-vertical" role="group">
+                                                    @if (!isRegistered && availableSpots > 0)
+                                                    {
+                                                        <button class="btn btn-primary-custom btn-sm register-btn mb-1"
+                                                                data-event-id="@eventItem.Id"
+                                                                data-event-title="@eventItem.EventTitle">
+                                                            <i class="fas fa-plus-circle me-1"></i>Register
+                                                        </button>
+                                                    }
+                                                    else if (isRegistered)
+                                                    {
+                                                        <button class="btn btn-success btn-sm mb-1"
+                                                                onclick="viewTicket(@eventItem.Id)">
+                                                            <i class="fas fa-ticket-alt me-1"></i>View Ticket
+                                                        </button>
+                                                        <button class="btn btn-outline-danger btn-sm mb-1"
+                                                                onclick="cancelRegistration(@eventItem.Id, '@eventItem.EventTitle')">
+                                                            <i class="fas fa-times me-1"></i>Cancel
+                                                        </button>
+                                                    }
+
+                                                    <button class="btn btn-outline btn-sm"
+                                                            onclick="viewEventDetails(@eventItem.Id)">
+                                                        <i class="fas fa-info-circle me-1"></i>Details
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4">
+                                            <div class="empty-state">
+                                                <i class="fas fa-calendar-times text-muted mb-2" style="font-size: 2rem;"></i>
+                                                <p class="text-muted">No upcoming events available</p>
+                                                <small>Check back later for new events!</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Card View for Mobile -->
+                    <div class="d-lg-none">
+                        @if (Model.UpcomingEvents != null && Model.UpcomingEvents.Any())
+                        {
+                            @foreach (var eventItem in Model.UpcomingEvents)
+                            {
+                                var isRegistered = Model.UserRegistrations?.Any(r => r.EventId == eventItem.Id) ?? false;
+                                var registrationCount = eventItem.Registrations?.Count ?? 0;
+                                var availableSpots = eventItem.MaxAttendees - registrationCount;
+                                var userRegistration = Model.UserRegistrations?.FirstOrDefault(r => r.EventId == eventItem.Id);
+
+                                <div class="card mb-3 event-card-mobile">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">@eventItem.EventTitle</h6>
+                                        @if (isRegistered)
+                                        {
+                                            <span class="badge bg-success">Registered</span>
+                                        }
+                                        else if (availableSpots <= 0)
+                                        {
+                                            <span class="badge bg-danger">Full</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Available</span>
+                                        }
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row g-2">
+                                            <div class="col-12">
+                                                <small class="text-muted">
+                                                    @if (!string.IsNullOrEmpty(eventItem.Description))
+                                                    {
+                                                        @(eventItem.Description.Length > 80 ? eventItem.Description.Substring(0, 80) + "..." : eventItem.Description)
+                                                    }
+                                                </small>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong>Date:</strong><br>
+                                                <small>@eventItem.StartDateTime.ToString("MMM dd, yyyy")</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong>Time:</strong><br>
+                                                <small>@eventItem.StartDateTime.ToString("h:mm tt")</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong>Location:</strong><br>
+                                                <small>@(eventItem.Location ?? "TBA")</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong>Capacity:</strong><br>
+                                                <small>@registrationCount / @eventItem.MaxAttendees</small>
+                                            </div>
+                                            <div class="col-12">
+                                                <strong>Host:</strong> @(eventItem.HostUser?.UserName ?? "Unknown")
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-3 d-flex gap-2 flex-wrap">
+                                            @if (!isRegistered && availableSpots > 0)
+                                            {
+                                                <button class="btn btn-primary-custom btn-sm register-btn"
+                                                        data-event-id="@eventItem.Id"
+                                                        data-event-title="@eventItem.EventTitle">
+                                                    <i class="fas fa-plus-circle me-1"></i>Register
+                                                </button>
+                                            }
+                                            else if (isRegistered)
+                                            {
+                                                <button class="btn btn-success btn-sm" onclick="viewTicket(@eventItem.Id)">
+                                                    <i class="fas fa-ticket-alt me-1"></i>Ticket
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm"
+                                                        onclick="cancelRegistration(@eventItem.Id, '@eventItem.EventTitle')">
+                                                    <i class="fas fa-times me-1"></i>Cancel
+                                                </button>
+                                            }
+
+                                            <button class="btn btn-outline btn-sm" onclick="viewEventDetails(@eventItem.Id)">
+                                                <i class="fas fa-info-circle me-1"></i>Details
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-5">
+                                <i class="fas fa-calendar-times text-muted mb-3" style="font-size: 3rem;"></i>
+                                <h5 class="text-muted">No upcoming events</h5>
+                                <p class="text-muted">Check back later for new events!</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Registered Events Tab -->
+                <div class="tab-pane fade" id="registered" role="tabpanel">
+                    <div class="table-responsive d-none d-lg-block">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Registration Date</th>
+                                    <th>Event Date</th>
+                                    <th>Location</th>
+                                    <th>Registration ID</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.RegisteredEvents != null && Model.RegisteredEvents.Any())
+                                {
+                                    @foreach (var eventItem in Model.RegisteredEvents)
+                                    {
+                                        var userRegistration = Model.UserRegistrations?.FirstOrDefault(r => r.EventId == eventItem.Id);
+                                        var isUpcoming = eventItem.StartDateTime > DateTime.Now;
+                                        var isCompleted = eventItem.EndDateTime < DateTime.Now;
+
+                                        <tr>
+                                            <td>
+                                                <strong>@eventItem.EventTitle</strong><br>
+                                                <small class="text-muted">@(eventItem.EventType ?? "General")</small>
+                                            </td>
+                                            <td>@userRegistration?.RegisteredOn.ToString("MMM dd, yyyy h:mm tt")</td>
+                                            <td>
+                                                @eventItem.StartDateTime.ToString("MMM dd, yyyy")<br>
+                                                <small>@eventItem.StartDateTime.ToString("h:mm tt")</small>
+                                            </td>
+                                            <td>@(eventItem.Location ?? "TBA")</td>
+                                            <td>
+                                                <code>@userRegistration?.RegistrationId</code>
+                                            </td>
+                                            <td>
+                                                @if (isCompleted)
+                                                {
+                                                    <span class="badge bg-secondary">Completed</span>
+                                                }
+                                                else if (isUpcoming)
+                                                {
+                                                    <span class="badge bg-primary">Upcoming</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-success">Ongoing</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-success btn-sm" onclick="viewTicket(@eventItem.Id)">
+                                                    <i class="fas fa-ticket-alt me-1"></i>Ticket
+                                                </button>
+                                                @if (isUpcoming)
+                                                {
+                                                    <button class="btn btn-outline-danger btn-sm ms-1"
+                                                            onclick="cancelRegistration(@eventItem.Id, '@eventItem.EventTitle')">
+                                                        <i class="fas fa-times me-1"></i>Cancel
+                                                    </button>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4">
+                                            <div class="empty-state">
+                                                <i class="fas fa-ticket-alt text-muted mb-2" style="font-size: 2rem;"></i>
+                                                <p class="text-muted">No registered events</p>
+                                                <small>Register for events to see them here!</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Available Events Tab -->
+                <div class="tab-pane fade" id="available" role="tabpanel">
+                    <div class="row">
+                        @if (Model.AvailableEvents != null && Model.AvailableEvents.Any())
+                        {
+                            @foreach (var eventItem in Model.AvailableEvents)
+                            {
+                                var registrationCount = eventItem.Registrations?.Count ?? 0;
+                                var availableSpots = eventItem.MaxAttendees - registrationCount;
+
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card event-card h-100">
+                                        <div class="card-header d-flex justify-content-between">
+                                            <span class="badge bg-primary">@(eventItem.EventType ?? "General")</span>
+                                            <small class="text-muted">@availableSpots spots left</small>
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="card-title">@eventItem.EventTitle</h5>
+                                            <p class="card-text">
+                                                @if (!string.IsNullOrEmpty(eventItem.Description))
+                                                {
+                                                    @(eventItem.Description.Length > 100 ? eventItem.Description.Substring(0, 100) + "..." : eventItem.Description)
+                                                }
+                                            </p>
+                                            <div class="event-details">
+                                                <p class="mb-1"><i class="fas fa-calendar me-2"></i>@eventItem.StartDateTime.ToString("MMM dd, yyyy")</p>
+                                                <p class="mb-1"><i class="fas fa-clock me-2"></i>@eventItem.StartDateTime.ToString("h:mm tt")</p>
+                                                <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>@(eventItem.Location ?? "TBA")</p>
+                                                <p class="mb-1"><i class="fas fa-user me-2"></i>@(eventItem.HostUser?.UserName ?? "Unknown Host")</p>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                            @if (availableSpots > 0)
+                                            {
+                                                <button class="btn btn-primary-custom w-100 register-btn"
+                                                        data-event-id="@eventItem.Id"
+                                                        data-event-title="@eventItem.EventTitle">
+                                                    <i class="fas fa-plus-circle me-2"></i>Register Now
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-secondary w-100" disabled>
+                                                    <i class="fas fa-times-circle me-2"></i>Event Full
+                                                </button>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-12 text-center py-5">
+                                <i class="fas fa-search text-muted mb-3" style="font-size: 3rem;"></i>
+                                <h5 class="text-muted">No available events</h5>
+                                <p class="text-muted">All current events are either full or you're already registered!</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Edit Profile Modal -->
+            <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="editProfileModalLabel">Edit Profile</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="editProfileForm" method="post" action="@Url.Action("UpdateProfile", "Home")">
+                                <div class="mb-3">
+                                    <label for="userName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="userName" name="UserName" value="@(Model?.User?.UserName ?? "")" required>
+                                    <input value="@(Model?.User?.UserId ?? "")" name="UserId" type="hidden" />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="emailId" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="emailId" name="EmailId" value="@(Model?.User?.EmailId ?? "")" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phoneNo" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phoneNo" name="PhoneNo" value="@(Model?.User?.PhoneNo ?? "")">
+                                </div>
+
+                                @*   <div class="mb-3">
+                            <label for="bio" class="form-label">Bio/Description</label>
+                            <textarea class="form-control" id="bio" name="Bio" rows="3" placeholder="Tell us about yourself...">@(Model?.User?.Bio ?? "")</textarea>
+                        </div> *@
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" form="editProfileForm" class="btn btn-primary-custom">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <script>
+                // JavaScript functions for event actions
+                function viewTicket(eventId) {
+                    // Redirect to ticket view or show modal
+                    window.location.href = `/Ticket/View/${eventId}`;
+                }
+
+                function viewEventDetails(eventId) {
+                    // Redirect to event details page
+                    window.location.href = `/Event/Details/${eventId}`;
+                }
+
+                function cancelRegistration(eventId, eventTitle) {
+                    if (confirm(`Are you sure you want to cancel your registration for "${eventTitle}"?`)) {
+                        // Submit cancellation request
+                        fetch('/Home/CancelRegistration', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                            },
+                            body: JSON.stringify({ eventId: eventId })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                location.reload();
+                            } else {
+                                alert('Failed to cancel registration. Please try again.');
+                            }
+                        });
+                    }
+                }
+
+                // Registration button click handler
+                document.addEventListener('DOMContentLoaded', function() {
+                    document.querySelectorAll('.register-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const eventId = this.getAttribute('data-event-id');
+                            const eventTitle = this.getAttribute('data-event-title');
+
+                            if (confirm(`Register for "${eventTitle}"?`)) {
+                                // Submit registration request
+                                fetch('/Home/RegisterEvent', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                                    },
+                                    body: JSON.stringify({ eventId: eventId })
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        location.reload();
+                                    } else {
+                                        alert(data.message || 'Registration failed. Please try again.');
+                                    }
+                                });
+                            }
+                        });
+                    });
+                });
+            </script>
+</body>
+</html>
