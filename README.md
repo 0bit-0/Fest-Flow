@@ -51,7 +51,7 @@ Before installing FestFlow, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/0bit-0/FestFlow.git
+git clone https://github.com/0bit-0/Fest-Flow.git
 cd festflow
 ```
 
